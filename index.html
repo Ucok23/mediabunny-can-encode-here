@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mediabunny-can-encode-here</title>
+</head>
+
+<body class="bg-gray-900 text-white font-sans">
+  <div id="app" class="container mx-auto p-8">
+    <h1 class="text-4xl font-bold text-center mb-8">MediaBunny Encoding Check</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- canEncode Card -->
+      <div class="bg-gray-800 rounded-lg shadow-lg p-6 flex flex-col">
+        <h2 class="text-2xl font-semibold mb-4">canEncode</h2>
+        <div class="grow space-y-4">
+          <div>
+            <label for="canEncodeCodec" class="block text-sm font-medium text-gray-400">Codec</label>
+            <select id="canEncodeCodec"
+              class="mt-1 w-full bg-gray-700 text-gray-200 border border-gray-600 rounded-md p-2 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+          </div>
+        </div>
+        <button id="checkCanEncode"
+          class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md transition duration-300">Check</button>
+        <div class="mt-4">
+          <p class="font-semibold">Result:</p>
+          <pre id="canEncodeResult"
+            class="bg-gray-700 text-gray-200 rounded-md p-4 mt-2 whitespace-pre-wrap break-all font-mono text-sm"></pre>
+        </div>
+      </div>
+
+      <!-- canEncodeVideo Card -->
+      <div class="bg-gray-800 rounded-lg shadow-lg p-6 flex flex-col">
+        <h2 class="text-2xl font-semibold mb-4">canEncodeVideo</h2>
+        <div class="grow space-y-4">
+          <div>
+            <label for="videoCodec" class="block text-sm font-medium text-gray-400">Codec</label>
+            <select id="videoCodec"
+              class="mt-1 w-full bg-gray-700 text-gray-200 border border-gray-600 rounded-md p-2 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="videoWidth" class="block text-sm font-medium text-gray-400">Width</label>
+              <input id="videoWidth" type="number" placeholder="e.g. 1920"
+                class="mt-1 w-full bg-gray-700 text-gray-200 border border-gray-600 rounded-md p-2 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+              <label for="videoHeight" class="block text-sm font-medium text-gray-400">Height</label>
+              <input id="videoHeight" type="number" placeholder="e.g. 1080"
+                class="mt-1 w-full bg-gray-700 text-gray-200 border border-gray-600 rounded-md p-2 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+          </div>
+          <div>
+            <label for="videoBitrate" class="block text-sm font-medium text-gray-400">Bitrate</label>
+            <select id="videoBitrate"
+              class="mt-1 w-full bg-gray-700 text-gray-200 border border-gray-600 rounded-md p-2 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+          </div>
+        </div>
+        <button id="checkCanEncodeVideo"
+          class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md transition duration-300">Check</button>
+        <div class="mt-4">
+          <p class="font-semibold">Result:</p>
+          <pre id="canEncodeVideoResult"
+            class="bg-gray-700 text-gray-200 rounded-md p-4 mt-2 whitespace-pre-wrap break-all font-mono text-sm"></pre>
+        </div>
+      </div>
+
+      <!-- canEncodeAudio Card -->
+      <div class="bg-gray-800 rounded-lg shadow-lg p-6 flex flex-col">
+        <h2 class="text-2xl font-semibold mb-4">canEncodeAudio</h2>
+        <div class="grow space-y-4">
+          <div>
+            <label for="audioCodec" class="block text-sm font-medium text-gray-400">Codec</label>
+            <select id="audioCodec"
+              class="mt-1 w-full bg-gray-700 text-gray-200 border border-gray-600 rounded-md p-2 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="audioChannels" class="block text-sm font-medium text-gray-400">Channels</label>
+              <input id="audioChannels" type="number" placeholder="e.g. 2"
+                class="mt-1 w-full bg-gray-700 text-gray-200 border border-gray-600 rounded-md p-2 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+              <label for="audioSampleRate" class="block text-sm font-medium text-gray-400">Sample Rate</label>
+              <input id="audioSampleRate" type="number" placeholder="e.g. 48000"
+                class="mt-1 w-full bg-gray-700 text-gray-200 border border-gray-600 rounded-md p-2 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+          </div>
+          <div>
+            <label for="audioBitrate" class="block text-sm font-medium text-gray-400">Bitrate</label>
+            <select id="audioBitrate"
+              class="mt-1 w-full bg-gray-700 text-gray-200 border border-gray-600 rounded-md p-2 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+          </div>
+        </div>
+        <button id="checkCanEncodeAudio"
+          class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md transition duration-300">Check</button>
+        <div class="mt-4">
+          <p class="font-semibold">Result:</p>
+          <pre id="canEncodeAudioResult"
+            class="bg-gray-700 text-gray-200 rounded-md p-4 mt-2 whitespace-pre-wrap break-all font-mono text-sm"></pre>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
